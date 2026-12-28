@@ -1510,8 +1510,8 @@ var APP_DATA = {
           "target": "12-garten_03"
         },
         {
-          "yaw": 0.2,
-          "pitch": -0.5,
+          "yaw": 0.08,
+          "pitch": 0.66,
           "rotation": 0,
           "target": "23-kche_durchgang"
         }
@@ -1707,6 +1707,7 @@ var APP_DATA = {
     "viewControlButtons": false
   }
 };
+
 
 
 
