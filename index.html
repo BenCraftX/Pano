@@ -46,6 +46,11 @@
     #sceneList { left: 12px; transform: translateX(calc(-100% - 12px)); }
     #sceneList.enabled { transform: translateX(0); margin-left: 0; }
   }
+  /* On mobile, keep the room picker compact in portrait and landscape. */
+  .mobile #sceneList { top: 68px; left: 12px; width: min(320px, calc(100vw - 24px)); height: auto; max-height: calc(100% - 84px); transform: translateX(calc(-100% - 12px)); overflow-x: hidden; overflow-y: auto; }
+  .mobile #sceneList.enabled { margin-left: 0; transform: translateX(0); }
+  /* Make the in-scene room navigation hotspots a little smaller on phones. */
+  .mobile .link-hotspot { width: 52px; height: 52px; margin-left: -26px; margin-top: -26px; }
 </style>
 </head>
 <body class="multiple-scenes ">
@@ -125,6 +130,7 @@
 
 </body>
 </html>
+
 
 
 
