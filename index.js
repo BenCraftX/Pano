@@ -152,6 +152,13 @@
 
   // Set handler for scene list toggle.
   sceneListToggleElement.addEventListener('click', toggleSceneList);
+  document.addEventListener('click', function(event) {
+    if (sceneListElement.classList.contains('enabled') &&
+        !sceneListElement.contains(event.target) &&
+        !sceneListToggleElement.contains(event.target)) {
+      hideSceneList();
+    }
+  });
 
   // Start with the scene list open on desktop.
   if (!document.body.classList.contains('mobile')) {
@@ -403,4 +410,5 @@
   switchScene(scenes[0]);
 
 })();
+
 

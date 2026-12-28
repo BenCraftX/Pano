@@ -86,7 +86,7 @@ var APP_DATA = {
     },
     {
       "id": "2-bad_03",
-      "name": "Bad_03",
+      "name": "Bad 03",
       "levels": [
         {
           "tileSize": 256,
@@ -326,7 +326,7 @@ var APP_DATA = {
     },
     {
       "id": "7-flur_oben",
-      "name": "Flur_Oben",
+      "name": "Flur oben",
       "levels": [
         {
           "tileSize": 256,
@@ -1701,4 +1701,6 @@ var APP_DATA = {
     "viewControlButtons": false
   }
 };
+
+
 
