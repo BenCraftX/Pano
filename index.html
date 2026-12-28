@@ -38,6 +38,8 @@
   #sceneList { left: 18px; transform: translateX(calc(-100% - 18px)); transition: transform .28s ease; z-index: 8; }
   #sceneList.enabled { transform: translateX(0); margin-left: 0; }
   #sceneListToggle { z-index: 9; }
+  /* Hide autorotation; this tour stays under manual control. */
+  #autorotateToggle { display: none !important; }
   /* Keep the fullscreen control visible. */
   #fullscreenToggle { display: block !important; z-index: 5; }
   @media (max-width: 600px) {
@@ -123,6 +125,7 @@
 
 </body>
 </html>
+
 
 
 
