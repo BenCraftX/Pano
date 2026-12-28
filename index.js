@@ -120,18 +120,37 @@
   // Set handler for autorotate toggle.
   autorotateToggleElement.addEventListener('click', toggleAutorotate);
 
-  // Set up fullscreen mode, if supported.
-  if (screenfull.enabled && data.settings.fullscreenButton) {
+  // Set up fullscreen mode with native browser APIs and screenfull fallback.
+  if (data.settings.fullscreenButton) {
     document.body.classList.add('fullscreen-enabled');
+
+    function currentFullscreenElement() {
+      return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement || null;
+    }
+
+    function updateFullscreenButton() {
+      fullscreenToggleElement.classList.toggle('enabled', !!currentFullscreenElement());
+    }
+
     fullscreenToggleElement.addEventListener('click', function() {
-      screenfull.toggle();
-    });
-    screenfull.on('change', function() {
-      if (screenfull.isFullscreen) {
-        fullscreenToggleElement.classList.add('enabled');
+      var activeElement = currentFullscreenElement();
+      var result;
+      if (activeElement) {
+        var exitFullscreen = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+        result = exitFullscreen ? exitFullscreen.call(document) : (screenfull.enabled ? screenfull.exit() : null);
       } else {
-        fullscreenToggleElement.classList.remove('enabled');
+        var target = document.documentElement;
+        var requestFullscreen = target.requestFullscreen || target.webkitRequestFullscreen || target.msRequestFullscreen;
+        result = requestFullscreen ? requestFullscreen.call(target) : (screenfull.enabled ? screenfull.request() : null);
       }
+      if (result && result.catch) {
+        result.catch(function(error) { console.warn('Fullscreen request was rejected:', error); });
+      }
+      window.setTimeout(updateFullscreenButton, 100);
+    });
+
+    ['fullscreenchange', 'webkitfullscreenchange', 'MSFullscreenChange'].forEach(function(eventName) {
+      document.addEventListener(eventName, updateFullscreenButton);
     });
   } else {
     document.body.classList.add('fullscreen-disabled');
@@ -390,4 +409,5 @@
   switchScene(scenes[0]);
 
 })();
+
 
