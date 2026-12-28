@@ -1511,7 +1511,7 @@ var APP_DATA = {
         },
         {
           "yaw": 0.2,
-          "pitch": -0.7,
+          "pitch": -0.5,
           "rotation": 0,
           "target": "23-kche_durchgang"
         }
@@ -1707,6 +1707,7 @@ var APP_DATA = {
     "viewControlButtons": false
   }
 };
+
 
 
 
