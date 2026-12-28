@@ -1508,6 +1508,12 @@ var APP_DATA = {
           "pitch": 0.34354471284216537,
           "rotation": 0,
           "target": "12-garten_03"
+        },
+        {
+          "yaw": 0.2,
+          "pitch": -0.7,
+          "rotation": 0,
+          "target": "23-kche_durchgang"
         }
       ],
       "infoHotspots": []
@@ -1701,6 +1707,7 @@ var APP_DATA = {
     "viewControlButtons": false
   }
 };
+
 
 
 
