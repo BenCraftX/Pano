@@ -2,7 +2,7 @@ var APP_DATA = {
   "scenes": [
     {
       "id": "0-haus_eingang",
-      "name": "Haus_Eingang",
+      "name": "Hauseingang",
       "levels": [
         {
           "tileSize": 256,
@@ -584,7 +584,7 @@ var APP_DATA = {
     },
     {
       "id": "12-garten_03",
-      "name": "Garten_03",
+      "name": "Garten 03",
       "levels": [
         {
           "tileSize": 256,
@@ -974,7 +974,7 @@ var APP_DATA = {
     },
     {
       "id": "21-kellertreppe2",
-      "name": "Kellertreppe2",
+      "name": "Kellertreppe 2",
       "levels": [
         {
           "tileSize": 256,
@@ -1076,7 +1076,7 @@ var APP_DATA = {
     },
     {
       "id": "23-kche_durchgang",
-      "name": "Küche_Durchgang",
+      "name": "Küche Durchgang",
       "levels": [
         {
           "tileSize": 256,
@@ -1304,7 +1304,7 @@ var APP_DATA = {
     },
     {
       "id": "28-treppe_erdgeschoss",
-      "name": "Treppe_Erdgeschoss",
+      "name": "Treppe Erdgeschoss",
       "levels": [
         {
           "tileSize": 256,
@@ -1701,3 +1701,4 @@ var APP_DATA = {
     "viewControlButtons": false
   }
 };
+

@@ -7,6 +7,34 @@
 <style> @-ms-viewport { width: device-width; } </style>
 <link rel="stylesheet" href="vendor/reset.min.css">
 <link rel="stylesheet" href="style.css">
+<style>
+  :root { --ui-ink:#26332f; --ui-glass:rgba(250,248,243,.9); --ui-shadow:0 8px 26px rgba(27,35,31,.18); }
+  #titleBar { top:18px; left:50% !important; right:auto !important; width:min(320px,calc(100% - 150px)); height:auto; transform:translateX(-50%); z-index:4; }
+  #titleBar .sceneName { height:46px; line-height:36px; border-radius:24px; padding:5px 22px; background:var(--ui-glass); color:var(--ui-ink); box-shadow:var(--ui-shadow); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); font-weight:600; }
+  #sceneListToggle,#fullscreenToggle { top:18px; width:46px; height:46px; padding:8px; border-radius:50%; background:var(--ui-glass); color:var(--ui-ink); box-shadow:var(--ui-shadow); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); z-index:5; }
+  #sceneListToggle { left:18px; z-index:9; } #fullscreenToggle { right:18px; display:block !important; }
+  #sceneListToggle .icon,#fullscreenToggle .icon { top:8px; right:8px; width:30px; height:30px; filter:brightness(0) saturate(100%) invert(18%) sepia(10%) saturate(1156%) hue-rotate(103deg) brightness(94%) contrast(89%); }
+  #autorotateToggle { display:none !important; }
+  #sceneList { top:76px; left:18px; width:250px; height:auto; max-height:calc(100% - 100px); padding:0; border-radius:18px; overflow-x:hidden; overflow-y:auto; box-shadow:var(--ui-shadow); transform:translateX(calc(-100% - 18px)); transition:transform .28s ease; z-index:8; }
+  #sceneList.enabled { transform:translateX(0); margin-left:0; }
+  #sceneList .scenes { display:flex; flex-direction:column; width:100%; padding:8px; background:var(--ui-glass); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+  #sceneList .scene:not([data-id="28-treppe_erdgeschoss"]):not([data-id="0-haus_eingang"]):not([data-id="23-kche_durchgang"]):not([data-id="21-kellertreppe2"]):not([data-id="12-garten_03"]):not([data-id="8-garage"]) { display:none; }
+  #sceneList .scene { height:42px; border-radius:12px; color:var(--ui-ink); }
+  #sceneList .scene[data-id="28-treppe_erdgeschoss"] { order:1; } #sceneList .scene[data-id="0-haus_eingang"] { order:2; }
+  #sceneList .scene[data-id="23-kche_durchgang"] { order:3; } #sceneList .scene[data-id="21-kellertreppe2"] { order:4; }
+  #sceneList .scene[data-id="12-garten_03"] { order:5; } #sceneList .scene[data-id="8-garage"] { order:6; }
+  #sceneList .scene .text { padding:0 14px; line-height:42px; }
+  #sceneList .scene.current,.no-touch #sceneList .scene:hover { color:#fff; background:#53766a; }
+  .mobile #sceneList { top:68px; left:12px; width:min(320px,calc(100vw - 24px)); height:auto; max-height:calc(100% - 84px); transform:translateX(calc(-100% - 12px)); }
+  .mobile #sceneList.enabled { margin-left:0; transform:translateX(0); }
+  .mobile .link-hotspot { width:52px; height:52px; margin-left:-26px; margin-top:-26px; }
+  @media (max-width:600px) {
+    #titleBar { top:12px; width:min(240px,calc(100% - 132px)); }
+    #titleBar .sceneName { height:44px; line-height:34px; }
+    #sceneListToggle,#fullscreenToggle { top:12px; width:44px; height:44px; }
+    #sceneListToggle { left:12px; } #fullscreenToggle { right:12px; }
+  }
+</style>
 </head>
 <body class="multiple-scenes ">
 
@@ -209,3 +237,4 @@
 
 </body>
 </html>
+
