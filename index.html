@@ -245,6 +245,63 @@
 <script src="data.js"></script>
 <script src="index.js"></script>
 
+
+<!-- GoatCounter: Besucherstatistik -->
+<script data-goatcounter="https://benx.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+<!-- Zusätzlich jeden geöffneten Panorama-Raum als Ereignis erfassen -->
+<script>
+(function () {
+  var titleElement = document.querySelector('#titleBar .sceneName');
+  if (!titleElement) return;
+
+  var lastScene = '';
+  var pendingScene = '';
+
+  function trackScene() {
+    var sceneName = (titleElement.textContent || '').trim();
+    if (!sceneName || sceneName === lastScene) return;
+    pendingScene = sceneName;
+
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      lastScene = sceneName;
+      window.goatcounter.count({
+        path: '/panorama/' + encodeURIComponent(sceneName),
+        title: 'Panorama: ' + sceneName,
+        event: true
+      });
+    }
+  }
+
+  var observer = new MutationObserver(trackScene);
+  observer.observe(titleElement, { childList: true, characterData: true, subtree: true });
+
+  // Falls GoatCounter wegen async später geladen wird, den zuletzt geöffneten Raum nachmelden.
+  var attempts = 0;
+  var timer = window.setInterval(function () {
+    attempts++;
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.clearInterval(timer);
+      if (pendingScene && pendingScene !== lastScene) {
+        var sceneName = pendingScene;
+        lastScene = sceneName;
+        window.goatcounter.count({
+          path: '/panorama/' + encodeURIComponent(sceneName),
+          title: 'Panorama: ' + sceneName,
+          event: true
+        });
+      }
+    } else if (attempts >= 100) {
+      window.clearInterval(timer);
+    }
+  }, 100);
+
+  // Den Start-Raum ebenfalls erfassen, sobald Marzipano seinen Titel gesetzt hat.
+  trackScene();
+})();
+</script>
+
 </body>
 </html>
 
