@@ -267,7 +267,7 @@
     if (window.goatcounter && typeof window.goatcounter.count === 'function') {
       lastScene = sceneName;
       window.goatcounter.count({
-        path: '/panorama/' + encodeURIComponent(sceneName),
+        path: 'panorama:' + encodeURIComponent(sceneName),
         title: 'Panorama: ' + sceneName,
         event: true
       });
@@ -287,7 +287,7 @@
         var sceneName = pendingScene;
         lastScene = sceneName;
         window.goatcounter.count({
-          path: '/panorama/' + encodeURIComponent(sceneName),
+          path: 'panorama:' + encodeURIComponent(sceneName),
           title: 'Panorama: ' + sceneName,
           event: true
         });
